@@ -1,0 +1,29 @@
+<h1 mat-dialog-title>{{data.Title}}</h1>
+
+<div mat-dialog-content>
+    <mat-form-field>
+        <mat-label>Mã lớp</mat-label>
+        <input matInput [(ngModel)]="data.MaLop">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Mã số</mat-label>
+        <input matInput [(ngModel)]="data.MaSo">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Tên đăng nhập</mat-label>
+        <input matInput [(ngModel)]="data.TenDangNhap">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Mật khẩu</mat-label>
+        <input matInput [(ngModel)]="data.MatKhau">
+    </mat-form-field>
+
+</div>
+
+<div mat-dialog-actions>
+    <button mat-button [mat-dialog-close]="data" cdkFocusInitial>Submit</button>
+    <button mat-button [mat-dialog-close]="false">Cancel</button>
+</div>

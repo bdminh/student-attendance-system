@@ -1,0 +1,54 @@
+@media all and (min-width: 768px) {
+    tr {
+        td {
+            vertical-align: middle !important;
+        }
+        span {
+            &:not([class]) {
+                padding: 1rem 1rem;
+            }
+        }
+    }
+}
+
+th.mat-header-cell {
+    text-align: center !important;
+    width: auto;
+}
+
+#button {
+    color: white;
+    background-color: #145214;
+    border: 1px solid black;
+}
+th.mat-header-cell {
+    text-align: center !important;
+    width: auto;
+  }
+  
+  #button {
+    color: white;
+    background-color: #145214;
+    border: 1px solid black;
+  }
+  
+ng-container.matColumnDef {
+    font-size: 16px;
+    flex: 0 0 50px;
+}
+
+td.mat-cell {
+    text-align: left;
+}
+
+#filter {
+    float: right;
+}
+
+#insert {
+    float: left;
+}
+
+table {
+    width: 100%;
+}

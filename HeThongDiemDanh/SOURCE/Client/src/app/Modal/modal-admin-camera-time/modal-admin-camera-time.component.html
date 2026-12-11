@@ -1,0 +1,52 @@
+<h1 mat-dialog-title>{{data.title}}</h1>
+
+<div mat-dialog-content>
+    <mat-form-field id="cboID">
+        <mat-label>Mã Camera</mat-label>
+        <mat-select [(ngModel)]="data.idcamera">
+            <mat-option *ngFor="let animal of data.DSIDCamera; let i = index" [value]="data.DSIDCamera[i]">
+                {{animal.idcamera}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Choose a date</mat-label>
+        <input matInput [matDatepicker]="picker" [(ngModel)]="data.date">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field id="cboSubjectfrom">
+        <mat-label>Từ Giờ</mat-label>
+        <mat-select [(ngModel)]="data.idtimefrom" >
+            <mat-option *ngFor="let animal of data.listtimesubject; let i = index" [value]="data.listtimesubject[i]">
+                {{ animal.name }} - {{ animal.time }}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field id="cboSubjectto">
+        <mat-label>Đến Giờ</mat-label>
+        <mat-select [(ngModel)]="data.idtimeto" >
+            <mat-option *ngFor="let animal of data.listtimesubject; let i = index" [value]="data.listtimesubject[i]">
+                {{ animal.name }} - {{ animal.time }}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field id="cboLop">
+        <mat-label>Mã Lớp</mat-label>
+        <mat-select [(ngModel)]="data.malop" >
+            <mat-option *ngFor="let animal of data.DSLop; let i = index" [value]="data.DSLop[i]">
+                {{animal.malop}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+</div>
+
+<div mat-dialog-actions>
+    <button mat-button [mat-dialog-close]="data" cdkFocusInitial>Submit</button>
+    <button mat-button [mat-dialog-close]="false">Cancel</button>
+</div>

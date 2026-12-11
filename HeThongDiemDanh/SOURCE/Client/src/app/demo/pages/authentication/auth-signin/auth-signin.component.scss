@@ -1,0 +1,25 @@
+.textbox{
+    width: 100%;
+    overflow: hidden;
+    font-size: 30px;
+    padding: 10px 0;
+    margin: 6px 0;
+    border-bottom: 0.5px solid #4caf50;
+  }
+  .textbox i{
+    width: 26px;
+    float: left;
+    text-align: center;
+  }
+  .textbox input{
+    border: none;
+    outline: none;
+    background: none;
+    color: black;
+    font-size: 15px;
+    width: 75%;
+    float: left;
+    margin: 0 13px;
+  }
+
+ 

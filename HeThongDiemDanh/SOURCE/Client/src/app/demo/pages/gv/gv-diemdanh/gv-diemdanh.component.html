@@ -1,0 +1,133 @@
+<div class="col-md-12">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="text-center"><b style="font-size:30px">ĐIỂM DANH</b> </h4>
+        </div>
+        <div class="panel-body text-center">
+            <div></div>
+            &nbsp;&nbsp; &nbsp;&nbsp;
+            <br>
+            <div class="row">
+                <div class="col-md-3">
+                    <mat-form-field id="cboLop">
+                        <mat-label>Mã lớp</mat-label>
+                        <mat-select [(value)]="selected">
+                            <mat-option *ngFor="let animal of DSLop; let i = index" [value]="DSLop[i]">
+                                {{animal.malop}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-3">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Choose a date</mat-label>
+                        <input matInput [matDatepicker]="picker" [(ngModel)]="date">
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-3">
+                    <mat-form-field id="cboSubject">
+                        <mat-label>Tiết học</mat-label>
+                        <mat-select [(value)]="selected_Subject">
+                            <mat-option *ngFor="let animal of DSSubject; let i = index" [value]="DSSubject[i]">
+                                {{ animal.name }} - {{ animal.time }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-3">
+                    <mat-form-field id="filter">
+                        <mat-label><i class="fa fa-search">    Tìm kiếm</i></mat-label>
+                        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Tìm kiếm">
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <br><br>
+            <div class="mat-elevation-z8">
+                <table mat-table matTableExporter [dataSource]="dataSource" #exporter="matTableExporter" [hiddenColumns]="[0]" matSort>
+
+                    <!--- Note that these columns can be defined in any order.
+                      The actual rendered columns are set as a property on the row definition" -->
+
+                    <!-- Position Column -->
+                    <ng-container matColumnDef="malop">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Mã lớp</th>
+                        <td mat-cell *matCellDef="let element">{{element.malop}}</td>
+                    </ng-container>
+
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="maso">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Mã số </th>
+                        <td mat-cell *matCellDef="let element"> {{element.maso}} </td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="lastname">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Họ và chữ lót </th>
+                        <td mat-cell *matCellDef="let element"> {{element.lastname}} </td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Tên</th>
+                        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Trạng thái</th>
+                        <td mat-cell *matCellDef="let element">{{element.status}}</td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="gv">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Giáo viên nhận xét</th>
+                        <td mat-cell *matCellDef="let element">{{element.gv}}</td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="nhanxet">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nhận xét của Giáo viên</th>
+                        <td mat-cell *matCellDef="let element">{{element.nhanxet}}</td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="image0">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Ảnh đại diện</th>
+                        <td mat-cell *matCellDef="let element"><img [src]='element.image0' width="100%" height="auto"></td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="image1">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Hình điểm danh</th>
+                        <td mat-cell *matCellDef="let element"><img [src]='element.image1' width="100%" height="auto"></td>
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="BtnUpdate">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header></th>
+                        <td mat-cell *matCellDef="let element">    
+                            <button mat-raised-button (click)="UpdateStatus(element.malop, element.maso, element.lastname, element.name, element.status, element.gv, element.nhanxet)">Update</button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+
+                <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+            </div>
+            <br>
+            <div class="text-right">
+                <button type="button" class="btn btn-outline-secondary" (click)="GetDSGioLamViec(selected.malop, selected_Subject.idtimesubject)">
+                    <i class="fa fa-camera-retro"> Điểm danh </i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

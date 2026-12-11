@@ -1,0 +1,8 @@
+<ng-container *ngIf="!item.hidden">
+    <li class="nav-item pcoded-menu-caption"><label>{{item.title}}</label></li>
+    <ng-container *ngFor="let item of item.children">
+        <app-gv-nav-group *ngIf="item.type=='group'" [item]="item"></app-gv-nav-group>
+        <app-gv-nav-collapse *ngIf="item.type=='collapse'" [item]="item"></app-gv-nav-collapse>
+        <app-gv-nav-item *ngIf="item.type=='item'" [item]="item"></app-gv-nav-item>
+    </ng-container>
+</ng-container>
